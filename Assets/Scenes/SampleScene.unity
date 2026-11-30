@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &223028514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5215067909958352322, guid: b36bf0bbeea695e42b3a907217e28f72, type: 3}
+  m_PrefabInstance: {fileID: 584025492}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &223028518
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223028514}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8728854048086142887, guid: b36bf0bbeea695e42b3a907217e28f72, type: 3}
 --- !u!1001 &227305058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -258,10 +285,10 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 227305059}
   serializedVersion: 4
-  m_Mass: 900
+  m_Mass: 1200
   m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_AngularDrag: 2
+  m_CenterOfMass: {x: 0, y: 2.01, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
@@ -313,7 +340,31 @@ MonoBehaviour:
   brakeInput: 0
   steeringInput: 0
   smokePrefab: {fileID: 0}
-  motorPower: 1200
+  motorPower: 30000
+  motorPowerCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.24147224
+      value: 400.10944
+      inSlope: -0.24200934
+      outSlope: -0.24200934
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.077988446
+    - serializedVersion: 3
+      time: 200.03418
+      value: 0.50764966
+      inSlope: -8.143918
+      outSlope: -8.143918
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.025927905
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   brakePower: 5000
   slipAngle: 180
   speed: 0
@@ -321,26 +372,27 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 4.784026
-      value: 77.86627
-      inSlope: -0.40816942
-      outSlope: -0.40816942
+      time: 0.21958685
+      value: 50.05478
+      inSlope: 0.2108356
+      outSlope: 0.2108356
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.043462135
+      outWeight: 0.41146758
     - serializedVersion: 3
-      time: 100.35018
-      value: 10.1720085
-      inSlope: 0.20774834
-      outSlope: 0.20774834
+      time: 67.99602
+      value: -1.4756052
+      inSlope: -3.002218
+      outSlope: -3.002218
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.07132242
+      inWeight: 0.07068267
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  centerOfMass: {x: 0, y: -0.5, z: 0}
 --- !u!1 &260484461
 GameObject:
   m_ObjectHideFlags: 0
@@ -5685,6 +5737,99 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 817fc4d70c191d64c8db5504b1d4947d, type: 3}
   m_PrefabInstance: {fileID: 567339692}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &570240875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 570240878}
+  - component: {fileID: 570240877}
+  - component: {fileID: 570240876}
+  m_Layer: 0
+  m_Name: Terrain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!154 &570240876
+TerrainCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570240875}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_TerrainData: {fileID: 15600000, guid: d520171cc549dbf4199ee7d9e71c2489, type: 2}
+  m_EnableTreeColliders: 1
+--- !u!218 &570240877
+Terrain:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570240875}
+  m_Enabled: 1
+  serializedVersion: 6
+  m_TerrainData: {fileID: 15600000, guid: d520171cc549dbf4199ee7d9e71c2489, type: 2}
+  m_TreeDistance: 5000
+  m_TreeBillboardDistance: 50
+  m_TreeCrossFadeLength: 5
+  m_TreeMaximumFullLODCount: 50
+  m_DetailObjectDistance: 80
+  m_DetailObjectDensity: 1
+  m_HeightmapPixelError: 5
+  m_SplatMapDistance: 1000
+  m_HeightmapMinimumLODSimplification: 0
+  m_HeightmapMaximumLOD: 0
+  m_ShadowCastingMode: 2
+  m_DrawHeightmap: 1
+  m_DrawInstanced: 0
+  m_DrawTreesAndFoliage: 1
+  m_StaticShadowCaster: 0
+  m_IgnoreQualitySettings: 0
+  m_ReflectionProbeUsage: 1
+  m_MaterialTemplate: {fileID: 2100000, guid: 594ea882c5a793440b60ff72d896021e, type: 2}
+  m_BakeLightProbesForTrees: 1
+  m_PreserveTreePrototypeLayers: 0
+  m_DeringLightProbesForTrees: 1
+  m_ReceiveGI: 1
+  m_ScaleInLightmap: 0.0256
+  m_LightmapParameters: {fileID: 15203, guid: 0000000000000000f000000000000000, type: 0}
+  m_GroupingID: 0
+  m_RenderingLayerMask: 1
+  m_AllowAutoConnect: 1
+  m_EnableHeightmapRayTracing: 1
+  m_EnableTreesAndDetailsRayTracing: 0
+  m_TreeMotionVectorModeOverride: 3
+--- !u!4 &570240878
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570240875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -647, y: -2, z: -398}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &584025492
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5762,7 +5907,10 @@ PrefabInstance:
     - {fileID: -8700617353114198275, guid: b36bf0bbeea695e42b3a907217e28f72, type: 3}
     - {fileID: 65702495048144492, guid: b36bf0bbeea695e42b3a907217e28f72, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -5215067909958352322, guid: b36bf0bbeea695e42b3a907217e28f72, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223028518}
   m_SourcePrefab: {fileID: 100100000, guid: b36bf0bbeea695e42b3a907217e28f72, type: 3}
 --- !u!1 &602530957
 GameObject:
@@ -21058,6 +21206,12 @@ MonoBehaviour:
   steeringInput: 0
   smokePrefab: {fileID: 0}
   motorPower: 0
+  motorPowerCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   brakePower: 0
   slipAngle: 0
   speed: 0
@@ -21067,6 +21221,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  centerOfMass: {x: 0, y: -0.5, z: 0}
 --- !u!54 &1714889892
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21199,3 +21354,4 @@ SceneRoots:
   - {fileID: 683452465}
   - {fileID: 1687115179}
   - {fileID: 227305058}
+  - {fileID: 570240878}

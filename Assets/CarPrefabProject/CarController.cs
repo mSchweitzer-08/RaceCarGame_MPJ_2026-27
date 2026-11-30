@@ -12,11 +12,13 @@ public class CarController : MonoBehaviour
     public float brakeInput;
     public float steeringInput;
     public GameObject smokePrefab;
-    public float motorPower;
+    public float motorPower = 800f;
+    public AnimationCurve motorPowerCurve;
     public float brakePower;
     public float slipAngle;
     public float speed;
     public AnimationCurve steeringCurve;
+    public Vector3 centerOfMass = new Vector3(0f, -0.5f, 0f);
 
     //public Mybutton gasPedal;
     //public Mybutton brakePedal;
@@ -27,7 +29,10 @@ public class CarController : MonoBehaviour
     void Start()
     {
         playerRB = gameObject.GetComponent<Rigidbody>();
+        playerRB.centerOfMass = centerOfMass;
         InstantiateSmoke();
+
+      
     }
 
     void InstantiateSmoke()
@@ -45,7 +50,7 @@ public class CarController : MonoBehaviour
 
     void Update()
     {
-        speed = playerRB.linearVelocity.magnitude;
+        speed = playerRB.linearVelocity.magnitude * 3.6f;
         CheckInput();
         ApplyMotor();
         ApplySteering();
@@ -106,24 +111,46 @@ public class CarController : MonoBehaviour
 
 
     }
-    void ApplyMotor() {
 
-        colliders.RRWheel.motorTorque = motorPower * gasInput;
-        colliders.RLWheel.motorTorque = motorPower * gasInput;
+    void ApplyMotor()
+    {
+        float currentSpeed = speed;
 
+        // Evaluate motor power depending on speed
+        float powerMultiplier = motorPowerCurve.Evaluate(currentSpeed);
+
+        // Calculate final motor torque
+        float currentMotorPower = motorPower * powerMultiplier;
+
+        // Apply torque to rear wheels
+        colliders.RRWheel.motorTorque = currentMotorPower * gasInput;
+        colliders.RLWheel.motorTorque = currentMotorPower * gasInput;
     }
+
+
     void ApplySteering()
     {
+        // Maximum steering angle in degrees
+        float maxSteeringAngle = 50f;
 
-        float steeringAngle = steeringInput*steeringCurve.Evaluate(speed);
-        if (slipAngle < 120f)
-        {
-            steeringAngle += Vector3.SignedAngle(transform.forward, playerRB.linearVelocity + transform.forward, Vector3.up);
-        }
-        steeringAngle = Mathf.Clamp(steeringAngle, -90f, 90f);
+        // Reduce steering angle as speed increases
+        float steeringFactor = steeringCurve.Evaluate(speed);
+
+        // Calculate final steering angle
+        float steeringAngle = steeringInput * maxSteeringAngle * steeringFactor;
+
+        // Prevent excessive wheel angles
+        steeringAngle = Mathf.Clamp(
+            steeringAngle,
+            -maxSteeringAngle,
+            maxSteeringAngle
+        );
+
+        // Apply steering to front wheels
         colliders.FRWheel.steerAngle = steeringAngle;
         colliders.FLWheel.steerAngle = steeringAngle;
     }
+
 
     void ApplyWheelPositions()
     {
